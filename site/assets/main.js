@@ -13,13 +13,13 @@
     onScroll();
   }
 
-  // Menu below 900px. The button owns aria-expanded; Escape, a link
+  // Menu below 1000px. The button owns aria-expanded; Escape, a link
   // or a click outside closes it and focus goes back to the button.
   var nav = document.querySelector(".nav");
   var toggle = nav && nav.querySelector(".nav-toggle");
   if (toggle) {
     var links = document.getElementById("nav-links");
-    var wide = window.matchMedia("(min-width: 56.25em)");
+    var wide = window.matchMedia("(min-width: 62.5em)");
     var setOpen = function (open, returnFocus) {
       nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");

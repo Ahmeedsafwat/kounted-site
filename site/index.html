@@ -16,12 +16,12 @@
   <meta property="og:image" content="https://kounted.co/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kounted. Find the right creators. Then count every post right.">
+  <meta property="og:image:alt" content="Kounted. Creators picked on follower count. Reports that don&#39;t hold up.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kounted | Creator sourcing and campaign measurement">
   <meta name="twitter:description" content="Creators vetted on real post data. Every post tracked daily, in your own Google Sheet. Start with a free audit of 20 posts.">
   <meta name="twitter:image" content="https://kounted.co/og-image.png">
-  <meta name="twitter:image:alt" content="Kounted. Find the right creators. Then count every post right.">
+  <meta name="twitter:image:alt" content="Kounted. Creators picked on follower count. Reports that don&#39;t hold up.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -146,9 +146,52 @@
               <li>Saves where available, and cross-posted Reels counted once.</li>
               <li>Views that arrive after the first week credited, not left out.</li>
             </ul>
+            <figure class="card-chart">
+              <p class="panel-head"><span>One Reel, cumulative views</span><span>Day 0 to 28</span></p>
+              <svg class="chart" id="velocity" viewBox="0 0 640 290" role="img" aria-labelledby="vel-t vel-d">
+              <title id="vel-t">View velocity for one sample Reel</title>
+              <desc id="vel-d">Cumulative views rise from zero to 208,700 over 28 days. A one-time check at day 7 records 118,400. The remaining 90,300 views, 43 percent of the total, arrive after day 7.</desc>
+              <defs>
+                <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="6" height="6" fill="#f6e3dd"/>
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#c8432b" stroke-width="1.2" opacity="0.55"/>
+                </pattern>
+              </defs>
+              <g class="axes">
+                <line class="axis" x1="56" y1="250" x2="600" y2="250"/>
+                <line class="axis" x1="56" y1="200" x2="600" y2="200" opacity="0.5"/>
+                <line class="axis" x1="56" y1="150" x2="600" y2="150" opacity="0.5"/>
+                <line class="axis" x1="56" y1="100" x2="600" y2="100" opacity="0.5"/>
+                <line class="axis" x1="56" y1="50" x2="600" y2="50" opacity="0.5"/>
+                <text class="tick" x="48" y="254" text-anchor="end">0</text>
+                <text class="tick tick-mid" x="48" y="204" text-anchor="end">50k</text>
+                <text class="tick" x="48" y="154" text-anchor="end">100k</text>
+                <text class="tick tick-mid" x="48" y="104" text-anchor="end">150k</text>
+                <text class="tick" x="48" y="54" text-anchor="end">200k</text>
+                <text class="tick" x="56" y="274" text-anchor="start">Day 0</text>
+                <text class="tick" x="192" y="274" text-anchor="middle">7</text>
+                <text class="tick tick-mid" x="328" y="274" text-anchor="middle">14</text>
+                <text class="tick tick-mid" x="464" y="274" text-anchor="middle">21</text>
+                <text class="tick" x="600" y="274" text-anchor="end">28</text>
+              </g>
+              <path class="gap" d="M192 131.6 L211.4 121.8 L230.9 113.2 L250.3 105.6 L269.7 98.8 L289.1 92.7 L308.6 87.2 L328 82.2 L347.4 77.6 L366.9 73.4 L386.3 69.5 L405.7 65.9 L425.1 62.6 L444.6 59.6 L464 56.8 L483.4 54.2 L502.9 51.8 L522.3 49.5 L541.7 47.3 L561.1 45.2 L580.6 43.2 L600 41.3 L600 131.6 Z"/>
+              <line class="day7" x1="192" y1="20" x2="192" y2="250"/>
+              <line class="flat" x1="192" y1="131.6" x2="600" y2="131.6"/>
+              <path class="line" pathLength="1000" d="M56 250 L75.4 198 L94.9 172 L114.3 157 L133.7 148 L153.1 141 L172.6 136 L192 131.6 L211.4 121.8 L230.9 113.2 L250.3 105.6 L269.7 98.8 L289.1 92.7 L308.6 87.2 L328 82.2 L347.4 77.6 L366.9 73.4 L386.3 69.5 L405.7 65.9 L425.1 62.6 L444.6 59.6 L464 56.8 L483.4 54.2 L502.9 51.8 L522.3 49.5 L541.7 47.3 L561.1 45.2 L580.6 43.2 L600 41.3"/>
+              <text class="note2" x="200" y="30">Checked at day 7: 118,400</text>
+              <text class="note" x="592" y="112" text-anchor="end">+90,300 after day 7 (43%)</text>
+              <text class="note2" x="592" y="30" text-anchor="end">Day 28: 208,700</text>
+            </svg>
+              <figcaption class="legend">
+                <span>Daily snapshots</span>
+                <span class="l-flat">One check at day 7</span>
+                <span class="l-gap">Views a day 7 report misses</span>
+              </figcaption>
+              <p class="sample">Sample data. Figures are invented.</p>
+            </figure>
           </article>
         </div>
-        <p class="badge-line"><span class="badge">Arabic and Gulf</span> Arabic and Gulf campaigns included, vetted by a native speaker.</p>
+        <p class="badge-line"><span class="badge">Arabic and Gulf</span> Arabic and Gulf campaigns included, vetted by a native speaker. Based in Cairo, covering Egypt and the Gulf first-hand.</p>
       </div>
     </section>
 
@@ -250,7 +293,7 @@
             <summary>How do you vet creators?</summary>
             <div class="ans">
               <p>On what their posts actually do. We take the median views of the last 12 posts, leaving out pinned posts and posts under 7 days old. We measure engagement rate on views, not followers, counting likes, comments, shares and, where available, saves. We check posting consistency, run an authenticity check that flags posts for review, and add a short fit note. Every name is checked against your existing list, and contact details come only from emails a creator lists publicly. Send handles you already have and we vet them the same way.</p>
-              <p>For Arabic-language and Gulf campaigns, a native speaker checks dialect and audience fit and reads the comments. We also check the permit or licence details a creator shows publicly and flag any that are missing. This is a check, not legal advice.</p>
+              <p>For Arabic-language and Gulf campaigns, a native speaker checks dialect and audience fit and reads the comments. We also check the permit or licence details a creator shows publicly and flag any that are missing: the advertiser permit from the UAE Media Council in the UAE, and the Mawthooq licence in Saudi Arabia. This is a check, not legal advice.</p>
             </div>
           </details>
           <details>

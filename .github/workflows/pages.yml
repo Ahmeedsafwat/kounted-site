@@ -15,14 +15,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Upload and deploy run in separate jobs. When deploy-pages runs straight
+  # after upload-pages-artifact in one job, its artifact lookup can come back
+  # empty (actions/deploy-pages#451); a second job starts seconds later.
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
       # Cache busting: give the CSS and JS links a version taken from each
       # file's contents, so a returning visitor never pairs new HTML with an
       # old stylesheet. Runs on every deploy; the source keeps plain links.
@@ -35,8 +35,16 @@ jobs:
           grep -c -E '(styles\.css|main\.js)\?v=[0-9a-f]{10}' site/index.html site/404.html
           test "$(grep -c -E 'styles\.css\?v=' site/404.html)" = 1
           test "$(grep -c -E '(styles\.css|main\.js)\?v=' site/index.html)" = 2
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

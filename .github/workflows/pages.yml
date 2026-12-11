@@ -23,6 +23,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Cache busting: give the CSS and JS links a version taken from each
+      # file's contents, so a returning visitor never pairs new HTML with an
+      # old stylesheet. Runs on every deploy; the source keeps plain links.
+      - name: Version CSS and JS links
+        run: |
+          for f in assets/styles.css assets/main.js; do
+            v=$(sha256sum "site/$f" | cut -c1-10)
+            sed -i -E "s#(href|src)=\"$f(\?v=[0-9a-f]+)?\"#\1=\"$f?v=$v\"#g" site/index.html site/404.html
+          done
+          grep -c -E '(styles\.css|main\.js)\?v=[0-9a-f]{10}' site/index.html site/404.html
+          test "$(grep -c -E 'styles\.css\?v=' site/404.html)" = 1
+          test "$(grep -c -E '(styles\.css|main\.js)\?v=' site/index.html)" = 2
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

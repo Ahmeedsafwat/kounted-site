@@ -415,10 +415,54 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .badge-line { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; color: var(--ink); }
 .badge { font-family: var(--mono); font-size: 0.75rem; color: var(--flag-text); border: 1px solid var(--flag); border-radius: 3px; padding: 0.15rem 0.5rem; }
 .get-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-.get-list li { padding: 0.95rem 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+.get-list li { border-bottom: 1px solid var(--rule); }
 .get-list b { color: var(--ink); font-weight: 500; }
-.get-note { margin-top: 1.25rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.008em; }
-.get .dash-fig { margin-top: 2rem; }
+.get-tab {
+  display: block;
+  width: 100%;
+  padding: 0.95rem 0.9rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink-2);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.js .get-tab { cursor: pointer; }
+.js .get-tab:hover { background: rgba(251, 249, 244, 0.7); }
+.get-tab[aria-selected="true"], .get-tab[aria-expanded="true"] {
+  background: var(--paper-2);
+  box-shadow: inset 3px 0 0 var(--flag);
+  color: var(--ink);
+}
+.get-tab:focus-visible { outline-offset: -2px; }
+.get-note { margin-top: 1.25rem; padding-left: 0.9rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.008em; }
+.get-panels { margin-top: 2rem; }
+.get.is-accordion .get-panels { margin-top: 0; }
+.get.is-accordion .get-panel { padding: 0.5rem 0 1.25rem; }
+.get-panel:focus-visible { outline-offset: 4px; }
+.viz { margin: 0; }
+.viz .sheet td, .viz .sheet th { white-space: normal; }
+.chip {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.chip--ok { color: var(--pos); background: #e9f1ec; border-color: #bcd5c7; }
+.chip--flag { color: var(--flag-text); background: var(--flag-bg); border-color: #e7b8ac; }
+.memo-card { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 4px; padding: clamp(1.25rem, 3vw, 1.75rem); }
+.memo-card .label { margin-bottom: 0.75rem; }
+.memo { font-family: var(--serif); font-size: 1.125rem; line-height: 1.45; }
+.memo p + p { margin-top: 0.6rem; }
+.memo mark { background: var(--flag-bg); color: inherit; padding: 0 0.15em; }
 .steps.steps--start li { grid-template-columns: 2.5rem 1fr; }
 .audit-cta { margin-top: 2rem; }
 .audit-cta .cta-alt { margin-top: 0; }
@@ -426,7 +470,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .fits strong { color: var(--ink); font-weight: 500; }
 
 /* Client dashboard sample mock */
-.dash-fig { margin: 1.5rem 0 0; }
+.dash-fig { margin: 0; }
 .dash-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--rule-soft); color: var(--ink-2); }
 .dash-filters > span { border: 1px solid var(--rule); border-radius: 3px; padding: 0.2rem 0.5rem; }
 .dash-filters .seg { display: inline-flex; padding: 0; overflow: hidden; }
@@ -559,6 +603,10 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .ledger, .faq, .audit-cta { margin-left: var(--indent); }
   .get { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: start; }
   .get .dash-fig { margin-top: 0; }
+  .get-panels { margin-top: 0; display: grid; }
+  /* All panels share one cell, so the tallest sets the height and switching never moves the page. */
+  .get.is-tabs .get-panel { grid-area: 1 / 1; }
+  .get.is-tabs .get-panel:not(.is-active) { visibility: hidden; }
   #start .audit-cta { margin-left: 0; }
   .hero-fig .sheet--mini { max-width: 26rem; margin-left: auto; }
   .hero-fig .sample { max-width: 26rem; margin-left: auto; }

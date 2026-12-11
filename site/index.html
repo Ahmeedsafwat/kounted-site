@@ -202,52 +202,129 @@
           <p class="sec-no"><b>03</b> / What you get</p>
           <h2 id="receive-title">Five deliverables, built around your own Google Sheet.</h2>
         </header>
-        <div class="get">
-          <div>
+        <div class="get" data-selector>
+          <div class="get-side">
             <ul class="get-list">
-              <li><b>Vetted shortlist.</b> Per brief, with the numbers and a fit note for each creator.</li>
-              <li><b>Tracking sheet.</b> Every post, refreshed daily, in a Google Sheet you own.</li>
-              <li><b>Weekly flag list.</b> The posts that need attention, readable in two minutes.</li>
-              <li><b>Monthly analysis.</b> A plain-language read of what worked and what to change.</li>
-              <li><b>Client dashboard.</b> An optional private live view, updated every night. No seats.</li>
+              <li class="get-item">
+                <button class="get-tab" type="button" id="get-tab-shortlist" aria-controls="get-panel-shortlist"><b>Vetted shortlist.</b> Per brief, with the numbers and a fit note for each creator.</button>
+              </li>
+              <li class="get-item">
+                <button class="get-tab" type="button" id="get-tab-sheet" aria-controls="get-panel-sheet"><b>Tracking sheet.</b> Every post, refreshed daily, in a Google Sheet you own.</button>
+              </li>
+              <li class="get-item">
+                <button class="get-tab" type="button" id="get-tab-flags" aria-controls="get-panel-flags"><b>Weekly flag list.</b> The posts that need attention, readable in two minutes.</button>
+              </li>
+              <li class="get-item">
+                <button class="get-tab" type="button" id="get-tab-analysis" aria-controls="get-panel-analysis"><b>Monthly analysis.</b> A plain-language read of what worked and what to change.</button>
+              </li>
+              <li class="get-item">
+                <button class="get-tab" type="button" id="get-tab-dashboard" aria-controls="get-panel-dashboard"><b>Client dashboard.</b> An optional private live view, updated every night. No seats.</button>
+              </li>
             </ul>
             <p class="get-note">Reports can go out under your agency's name.</p>
           </div>
-            <figure class="dash-fig">
-              <div class="sheet dash" role="group" aria-label="Sample client dashboard with invented figures">
-                <div class="sheet-bar">
-                  <span><strong>Client dashboard</strong> / Overview</span>
-                  <span>Updated 02:00</span>
-                </div>
-                <div class="dash-filters" aria-hidden="true">
-                  <span class="seg"><i>Month</i><i class="on">Quarter</i><i>Year</i></span>
-                  <span>Q3 vs Q2</span><span>All markets</span><span>All platforms</span>
-                </div>
-                <div class="dash-kpis">
-                  <div><span>Views</span><b>4.82M</b><em class="up">+12% vs Q2</em></div>
-                  <div><span>Saves*</span><b>61.4k</b><em class="up">+8% vs Q2</em></div>
-                  <div><span>Posts</span><b>214</b><em class="up">+18 vs Q2</em></div>
-                  <div><span>Eng. rate (views)</span><b>5.4%</b><em class="down">&minus;0.3 pts</em></div>
-                </div>
-                <div class="dash-markets">
-                  <p class="dash-h"><span>Views by market</span><span class="dash-key"><i class="k-now"></i>Q3 <i class="k-prev"></i>Q2</span></p>
+          <div class="get-panels">
+            <div class="get-panel" id="get-panel-shortlist" data-for="get-tab-shortlist" hidden>
+              <figure class="viz">
+                <div class="sheet" role="group" aria-label="Sample vetted shortlist">
+                  <div class="sheet-bar"><span><strong>Autumn brief</strong> / Shortlist</span><span>Vetted 09:30</span></div>
                   <table>
-                    <caption class="sr-only">Sample views by market, this quarter against last quarter</caption>
+                    <caption class="sr-only">Sample shortlist with invented handles and figures</caption>
+                    <thead><tr><th scope="col">Creator</th><th scope="col">Median views</th><th scope="col">Status</th></tr></thead>
                     <tbody>
-                      <tr><th scope="row">Market A</th><td class="bars" aria-hidden="true"><i style="--w:100%"></i><i class="prev" style="--w:87%"></i></td><td>1.62M</td><td class="up">+15%</td></tr>
-                      <tr><th scope="row">Market B</th><td class="bars" aria-hidden="true"><i style="--w:73%"></i><i class="prev" style="--w:75%"></i></td><td>1.18M</td><td class="down">&minus;3%</td></tr>
-                      <tr><th scope="row">Market C</th><td class="bars" aria-hidden="true"><i style="--w:58%"></i><i class="prev" style="--w:49%"></i></td><td>0.94M</td><td class="up">+19%</td></tr>
-                      <tr><th scope="row">Market D</th><td class="bars" aria-hidden="true"><i style="--w:38%"></i><i class="prev" style="--w:32%"></i></td><td>0.61M</td><td class="up">+17%</td></tr>
-                      <tr><th scope="row">Market E</th><td class="bars" aria-hidden="true"><i style="--w:29%"></i><i class="prev" style="--w:22%"></i></td><td>0.47M</td><td class="up">+31%</td></tr>
+                      <tr><td>@mira.bakes</td><td>61,400</td><td><span class="chip chip--ok">Shortlisted</span></td></tr>
+                      <tr><td>@juno.reads</td><td>54,100</td><td><span class="chip">Already on your list</span></td></tr>
+                      <tr><td>@petra.loops</td><td>22,700</td><td><span class="chip chip--flag">Replace: fit</span></td></tr>
                     </tbody>
                   </table>
                 </div>
-                <div class="sheet-tabs" aria-hidden="true">
-                  <span class="on">Overview</span><span>Markets</span><span>Posts</span><span>Platforms</span>
+                <figcaption class="sample">Sample data. Handles and figures are invented.</figcaption>
+              </figure>
+            </div>
+            <div class="get-panel" id="get-panel-sheet" data-for="get-tab-sheet" hidden>
+              <figure class="viz">
+                <div class="sheet" role="group" aria-label="Sample daily history for one post">
+                  <div class="sheet-bar"><span><strong>One Reel</strong> / Daily history</span><span>Refreshed 06:00</span></div>
+                  <table>
+                    <caption class="sr-only">Sample daily history with invented figures</caption>
+                    <thead><tr><th scope="col">Day</th><th scope="col">Views</th><th scope="col">Saves*</th></tr></thead>
+                    <tbody>
+                      <tr><td>Day 7</td><td>118,400</td><td>2,960</td></tr>
+                      <tr><td>Day 14</td><td>164,700</td><td>3,890</td></tr>
+                      <tr><td>Day 28</td><td>208,700</td><td>4,710</td></tr>
+                    </tbody>
+                  </table>
                 </div>
-              </div>
-              <figcaption class="sample">Sample data. Markets and figures are invented. *Saves where available.</figcaption>
-            </figure>
+                <figcaption class="sample">Sample data. Figures are invented. *Saves where available.</figcaption>
+              </figure>
+            </div>
+            <div class="get-panel" id="get-panel-flags" data-for="get-tab-flags" hidden>
+              <figure class="viz">
+                <div class="sheet" role="group" aria-label="Sample weekly flag list">
+                  <div class="sheet-bar"><span><strong>Spring launch</strong> / Flags, week 3</span><span>3 flags</span></div>
+                  <table>
+                    <caption class="sr-only">Sample flag list with invented handles</caption>
+                    <thead><tr><th scope="col">Creator</th><th scope="col">Flag</th></tr></thead>
+                    <tbody>
+                      <tr><td>@lio.frames</td><td><span class="chip chip--flag">Below market median</span></td></tr>
+                      <tr><td>@ama.reads</td><td><span class="chip chip--ok">Still climbing, day 19</span></td></tr>
+                      <tr><td>@koa.kitchen</td><td><span class="chip chip--flag">Post 3 not live</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <figcaption class="sample">Sample data. Handles are invented.</figcaption>
+              </figure>
+            </div>
+            <div class="get-panel" id="get-panel-analysis" data-for="get-tab-analysis" hidden>
+              <figure class="viz">
+                <div class="memo-card">
+                  <p class="label">Monthly analysis / Sample excerpt</p>
+                  <div class="memo">
+                    <p>Market B carried the month on saves, not views. <mark>Two creators earned most of their views after day 7</mark> and were under-credited in the first-week report.</p>
+                    <p>Next month, move one post from Market D to Market C, where the same creators are still climbing.</p>
+                  </div>
+                </div>
+                <figcaption class="sample">Sample data. Markets and findings are invented.</figcaption>
+              </figure>
+            </div>
+            <div class="get-panel" id="get-panel-dashboard" data-for="get-tab-dashboard">
+              <figure class="dash-fig viz">
+          <div class="sheet dash" role="group" aria-label="Sample client dashboard with invented figures">
+            <div class="sheet-bar">
+              <span><strong>Client dashboard</strong> / Overview</span>
+              <span>Updated 02:00</span>
+            </div>
+            <div class="dash-filters" aria-hidden="true">
+              <span class="seg"><i>Month</i><i class="on">Quarter</i><i>Year</i></span>
+              <span>Q3 vs Q2</span><span>All markets</span><span>All platforms</span>
+            </div>
+            <div class="dash-kpis">
+              <div><span>Views</span><b>4.82M</b><em class="up">+12% vs Q2</em></div>
+              <div><span>Saves*</span><b>61.4k</b><em class="up">+8% vs Q2</em></div>
+              <div><span>Posts</span><b>214</b><em class="up">+18 vs Q2</em></div>
+              <div><span>Eng. rate (views)</span><b>5.4%</b><em class="down">&minus;0.3 pts</em></div>
+            </div>
+            <div class="dash-markets">
+              <p class="dash-h"><span>Views by market</span><span class="dash-key"><i class="k-now"></i>Q3 <i class="k-prev"></i>Q2</span></p>
+              <table>
+                <caption class="sr-only">Sample views by market, this quarter against last quarter</caption>
+                <tbody>
+                  <tr><th scope="row">Market A</th><td class="bars" aria-hidden="true"><i style="--w:100%"></i><i class="prev" style="--w:87%"></i></td><td>1.62M</td><td class="up">+15%</td></tr>
+                  <tr><th scope="row">Market B</th><td class="bars" aria-hidden="true"><i style="--w:73%"></i><i class="prev" style="--w:75%"></i></td><td>1.18M</td><td class="down">&minus;3%</td></tr>
+                  <tr><th scope="row">Market C</th><td class="bars" aria-hidden="true"><i style="--w:58%"></i><i class="prev" style="--w:49%"></i></td><td>0.94M</td><td class="up">+19%</td></tr>
+                  <tr><th scope="row">Market D</th><td class="bars" aria-hidden="true"><i style="--w:38%"></i><i class="prev" style="--w:32%"></i></td><td>0.61M</td><td class="up">+17%</td></tr>
+                  <tr><th scope="row">Market E</th><td class="bars" aria-hidden="true"><i style="--w:29%"></i><i class="prev" style="--w:22%"></i></td><td>0.47M</td><td class="up">+31%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sheet-tabs" aria-hidden="true">
+              <span class="on">Overview</span><span>Markets</span><span>Posts</span><span>Platforms</span>
+            </div>
+          </div>
+          <figcaption class="sample">Sample data. Markets and figures are invented. *Saves where available.</figcaption>
+        </figure>
+            </div>
+          </div>
         </div>
       </div>
     </section>

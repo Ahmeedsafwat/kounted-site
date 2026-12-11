@@ -49,6 +49,101 @@
     if (wide.addEventListener) wide.addEventListener("change", onWide);
   }
 
+  // "What you get": tabs on wide screens, an accordion below 1024px.
+  // Without this script the markup shows only the dashboard sample.
+  var sel = document.querySelector("[data-selector]");
+  if (sel) {
+    var list = sel.querySelector(".get-list");
+    var box = sel.querySelector(".get-panels");
+    var tabs = [].slice.call(sel.querySelectorAll(".get-tab"));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    var wideSel = window.matchMedia("(min-width: 64em)");
+    var current = 0;
+    var mode = "";
+
+    var select = function (i, focus) {
+      current = i;
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panels[j].classList.toggle("is-active", on);
+      });
+      if (focus) tabs[i].focus();
+    };
+    var open = function (i) {
+      current = i;
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute("aria-expanded", on ? "true" : "false");
+        panels[j].hidden = !on;
+        panels[j].classList.toggle("is-active", on);
+      });
+    };
+    var asTabs = function () {
+      list.setAttribute("role", "tablist");
+      list.setAttribute("aria-orientation", "vertical");
+      list.setAttribute("aria-label", "Deliverables");
+      tabs.forEach(function (t, i) {
+        t.parentNode.setAttribute("role", "presentation");
+        t.setAttribute("role", "tab");
+        t.removeAttribute("aria-expanded");
+        box.appendChild(panels[i]);
+        panels[i].setAttribute("role", "tabpanel");
+        panels[i].setAttribute("aria-labelledby", t.id);
+        panels[i].tabIndex = 0;
+        panels[i].hidden = false;
+      });
+      select(current < 0 ? 0 : current, false);
+    };
+    var asAccordion = function () {
+      list.removeAttribute("role");
+      list.removeAttribute("aria-orientation");
+      list.removeAttribute("aria-label");
+      tabs.forEach(function (t, i) {
+        t.parentNode.removeAttribute("role");
+        t.removeAttribute("role");
+        t.removeAttribute("aria-selected");
+        t.removeAttribute("tabindex");
+        t.parentNode.appendChild(panels[i]);
+        panels[i].setAttribute("role", "region");
+        panels[i].setAttribute("aria-labelledby", t.id);
+        panels[i].removeAttribute("tabindex");
+      });
+      open(current);
+    };
+    var apply = function () {
+      var next = wideSel.matches ? "tabs" : "accordion";
+      if (next === mode) return;
+      mode = next;
+      sel.classList.toggle("is-tabs", mode === "tabs");
+      sel.classList.toggle("is-accordion", mode === "accordion");
+      if (mode === "tabs") asTabs(); else asAccordion();
+    };
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        if (mode === "tabs") select(i, false);
+        else open(current === i ? -1 : i);
+      });
+    });
+    list.addEventListener("keydown", function (e) {
+      if (mode !== "tabs") return;
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var n = tabs.length, to = -1;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") to = (i + 1) % n;
+      else if (e.key === "ArrowUp" || e.key === "ArrowLeft") to = (i - 1 + n) % n;
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = n - 1;
+      if (to < 0) return;
+      e.preventDefault();
+      select(to, true);
+    });
+    apply();
+    if (wideSel.addEventListener) wideSel.addEventListener("change", apply);
+  }
+
   // Draw the view velocity chart when it comes into view.
   var chart = document.getElementById("velocity");
   if (chart) {

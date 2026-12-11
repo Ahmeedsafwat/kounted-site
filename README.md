@@ -19,7 +19,7 @@ site/
 
 ## Edit copy
 
-1. Open `site/index.html`. Each section starts with a comment such as `<!-- 05 Comparison -->`.
+1. Open `site/index.html`. Each section starts with a comment such as `<!-- 04 How it starts -->`.
 2. Change the text between the tags. Keep sentences short.
 3. House rules: no em dashes, no prices anywhere, all figures and handles are invented and labeled as sample data, and every call to action is
    `mailto:hello@kounted.co?subject=Free%20audit%20request`.

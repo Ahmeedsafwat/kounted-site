@@ -509,6 +509,29 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .memo .memo-h { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); margin-bottom: 0.5rem; }
 .memo mark { background: var(--flag-bg); color: inherit; padding: 0 0.15em; }
 
+/* Short page: hero sheet, services, deliverables, start steps */
+.sheet--mini { font-size: 0.8125rem; }
+.sheet--mini th, .sheet--mini td { padding: 0.75rem 0.9rem; }
+.ledger--short li h3 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.22; max-width: 30ch; }
+.services { display: grid; gap: 1.25rem; }
+.service h3 { margin-bottom: 1rem; }
+.ticks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.ticks li { position: relative; padding: 0.8rem 0 0.8rem 1.25rem; border-bottom: 1px solid var(--rule-soft); color: var(--ink-2); }
+.ticks li:last-child { border-bottom: 0; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 1.35rem; width: 0.45rem; height: 0.45rem; background: var(--flag); }
+.badge-line { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; color: var(--ink); }
+.badge { font-family: var(--mono); font-size: 0.75rem; color: var(--flag-text); border: 1px solid var(--flag); border-radius: 3px; padding: 0.15rem 0.5rem; }
+.get-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.get-list li { padding: 0.95rem 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+.get-list b { color: var(--ink); font-weight: 500; }
+.get-note { margin-top: 1.25rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.008em; }
+.get .dash-fig { margin-top: 2rem; }
+.steps.steps--start li { grid-template-columns: 2.5rem 1fr; }
+.start-cta, .audit-cta { margin-top: 2rem; }
+.audit-cta .cta-alt { margin-top: 0; }
+.fits { margin-top: 2.5rem; padding-left: 1rem; border-left: 3px solid var(--flag); color: var(--ink-2); max-width: 42rem; }
+.fits strong { color: var(--ink); font-weight: 500; }
+
 /* Client dashboard card and its sample mock */
 .card-text > p:not(.cadence):not(.card-link) { color: var(--ink-2); margin-bottom: 0.75rem; }
 .card-link { margin-top: 0.5rem; }
@@ -693,6 +716,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .ledger li::before { padding-top: 0.45rem; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards .card--wide { grid-column: 1 / -1; }
+  .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ledger--short li { grid-template-columns: 4rem minmax(0, 1fr); }
+  .steps--start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
 
   .compare thead { display: table-header-group; }
   .compare thead th {
@@ -730,7 +756,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .hero-copy { display: contents; }
   .hero-copy > * { grid-column: 1; }
   .hero-copy > .label, .hero h1 { grid-column: 1 / -1; }
-  .hero h1 { max-width: none; font-size: clamp(3.5rem, 5.6vw, 5.25rem); }
+  .hero h1 { max-width: none; font-size: clamp(3.5rem, 5.6vw, 4.75rem); }
   .hero-fig { grid-column: 2; grid-row: 3 / span 5; padding-top: 0.35rem; }
   .feature { grid-template-columns: calc(25% - 0.5rem) minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 2rem; align-items: start; }
   .feature--wide .panel { grid-column: 2 / -1; }
@@ -745,6 +771,11 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .notes { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-left: 0; }
   .card--wide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 2.5rem; align-items: start; }
   .card--wide .dash-fig { margin-top: 0; }
+  .get { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: start; }
+  .get .dash-fig { margin-top: 0; }
+  #start .audit-cta { margin-left: 0; }
+  .hero-fig .sheet--mini { max-width: 26rem; margin-left: auto; }
+  .hero-fig .sample { max-width: 26rem; margin-left: auto; }
   .audit-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 4rem; align-items: start; margin-left: var(--indent); }
   .final-inner { margin-left: var(--indent); }
 }

@@ -275,6 +275,11 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .cta-alt { margin-top: 1.25rem; font-size: 0.9375rem; }
 .cta-alt a { color: var(--ink); text-decoration-color: var(--flag); text-decoration-thickness: 1.5px; }
 .cta-alt a:hover { color: #000; }
+/* Secondary link to the sample dashboard at /demo/ */
+.demo-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; font-size: 0.9375rem; color: var(--ink); text-decoration-color: var(--flag); text-decoration-thickness: 1.5px; }
+.demo-link:hover { color: #000; }
+.hero .cta-note { flex-basis: 100%; max-width: none; }
+.get-demo { margin-top: 0.5rem; }
 
 /* Sheet: the product visual. A slice of a tracking sheet. */
 .sheet {

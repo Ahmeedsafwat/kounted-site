@@ -508,6 +508,14 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .steps p { color: var(--ink-2); }
 
 /* FAQ */
+/* Who's behind Kounted: a quiet band before the FAQ */
+.about { padding: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0; border-top: 1px solid var(--rule); }
+.about-in { display: grid; gap: 0.9rem; }
+.about h2 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; }
+.about-body { color: var(--ink-2); max-width: 40rem; }
+.about-link { margin-top: 0.6rem; }
+.about-link a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); font-weight: 500; text-decoration-color: var(--flag); text-decoration-thickness: 1.5px; }
+.about-link a:hover { color: #000; }
 .faq { border-top: 1px solid var(--ink); }
 .faq details { border-bottom: 1px solid var(--rule); }
 .faq summary {
@@ -606,6 +614,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .hero h1 { max-width: none; font-size: clamp(3.5rem, 5.6vw, 4.75rem); }
   .hero-fig { grid-column: 2; grid-row: 3 / span 5; padding-top: 0.35rem; }
   .ledger, .faq, .audit-cta { margin-left: var(--indent); }
+  .about-in { grid-template-columns: calc(25% - 0.5rem) minmax(0, 1fr); column-gap: 2rem; align-items: baseline; }
   .get { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: start; }
   .get .dash-fig { margin-top: 0; }
   .get-panels { margin-top: 0; display: grid; }

@@ -50,7 +50,7 @@
   }
 
   // "What you get": tabs on wide screens, an accordion below 1024px.
-  // Without this script the markup shows only the dashboard sample.
+  // Without this script the markup shows only the tracking sheet sample.
   var sel = document.querySelector("[data-selector]");
   if (sel) {
     var list = sel.querySelector(".get-list");
@@ -147,14 +147,25 @@
   // Draw the view velocity chart when it comes into view.
   var chart = document.getElementById("velocity");
   if (chart) {
+    var line = chart.querySelector(".line");
+    var done = function () { chart.classList.add("is-drawn", "is-done"); };
+    var len = 0;
+    try { len = line.getTotalLength(); } catch (err) { len = 0; }
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
-      chart.classList.add("is-drawn");
+    if (!len || reduce || !("IntersectionObserver" in window)) {
+      done();
     } else {
+      // Dash exactly as long as the line, then drop the dash when drawn.
+      line.style.setProperty("--len", String(Math.ceil(len) + 2));
+      var draw = function () {
+        chart.classList.add("is-drawn");
+        line.addEventListener("transitionend", done, { once: true });
+        setTimeout(done, 1600);
+      };
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting) {
-            chart.classList.add("is-drawn");
+            draw();
             io.disconnect();
           }
         });

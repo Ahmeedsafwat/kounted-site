@@ -385,7 +385,10 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .legend span.l-flat::before { border-top: 2px dashed var(--flag); }
 .legend span.l-gap::before { height: 0.6rem; border: 1px solid var(--flag); background: var(--flag-bg); vertical-align: -0.05em; }
 
-.js .chart .line { stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+/* The script sets --len to the line's measured length, so the dash covers it exactly.
+   Once drawn, .is-done drops the dash, so the line always ends at day 28. */
+.js .chart .line { stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000); }
+.js .chart.is-done .line { stroke-dasharray: none; stroke-dashoffset: 0; }
 .js .chart .gap, .js .chart .flat, .js .chart .note { opacity: 0; }
 .js .chart.is-drawn .line { stroke-dashoffset: 0; transition: stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1); }
 .js .chart.is-drawn .gap, .js .chart.is-drawn .flat, .js .chart.is-drawn .note { opacity: 1; transition: opacity 400ms ease-out 900ms; }
@@ -408,8 +411,10 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .sheet--mini { font-size: 0.8125rem; }
 .sheet--mini th, .sheet--mini td { padding: 0.75rem 0.9rem; }
 .ledger--short li h3 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.22; max-width: 30ch; }
-.services { display: grid; gap: 1.25rem; align-items: start; }
+.services { display: grid; gap: 1.25rem; }
 .service h3 { margin-bottom: 1rem; }
+/* Sourcing and vetting: the smaller add-on card under Measurement */
+.service--also h3 { font-size: 1.25rem; }
 .card-chart { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .card-chart .panel-head { margin-bottom: 0.5rem; }
 .card-chart .sample { margin-top: 0.5rem; }
@@ -594,7 +599,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 @media (min-width: 48em) {
   .ledger li { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 2rem; }
   .ledger li::before { padding-top: 0.45rem; }
-  .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service--also { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 2rem; align-items: start; }
+  .service--also h3 { margin-bottom: 0; }
   .ledger--short li { grid-template-columns: 4rem minmax(0, 1fr); }
   .steps--start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
 
@@ -611,9 +617,12 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .hero-copy { display: contents; }
   .hero-copy > * { grid-column: 1; }
   .hero-copy > .label, .hero h1 { grid-column: 1 / -1; }
-  .hero h1 { max-width: none; font-size: clamp(3.5rem, 5.6vw, 4.75rem); }
+  .hero h1 { max-width: none; font-size: clamp(3.5rem, 5.6vw, 4.5rem); }
   .hero-fig { grid-column: 2; grid-row: 3 / span 5; padding-top: 0.35rem; }
   .ledger, .faq, .audit-cta { margin-left: var(--indent); }
+  /* Measurement: bullets beside the chart, both vertically centred so neither leaves a gap */
+  .service--main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: center; }
+  .service--main .card-chart { margin: 0; padding-top: 0; border-top: 0; }
   .about-in { grid-template-columns: calc(25% - 0.5rem) minmax(0, 1fr); column-gap: 2rem; align-items: baseline; }
   .get { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: start; }
   .get .dash-fig { margin-top: 0; }

@@ -212,10 +212,10 @@
           <div class="get-side">
             <ul class="get-list">
               <li class="get-item">
-                <button class="get-tab" type="button" id="get-tab-sheet" aria-controls="get-panel-sheet"><b>Tracking sheet.</b> Every post, refreshed daily, in a Google Sheet you own.</button>
+                <button class="get-tab" type="button" id="get-tab-dashboard" aria-controls="get-panel-dashboard"><b>Client dashboard.</b> An optional private live view, updated every night. No seats.</button>
               </li>
               <li class="get-item">
-                <button class="get-tab" type="button" id="get-tab-dashboard" aria-controls="get-panel-dashboard"><b>Client dashboard.</b> An optional private live view, updated every night. No seats.</button>
+                <button class="get-tab" type="button" id="get-tab-sheet" aria-controls="get-panel-sheet"><b>Tracking sheet.</b> Every post, refreshed daily, in a Google Sheet you own.</button>
               </li>
               <li class="get-item">
                 <button class="get-tab" type="button" id="get-tab-flags" aria-controls="get-panel-flags"><b>Weekly flag list.</b> The posts that need attention, readable in two minutes.</button>
@@ -230,24 +230,7 @@
             <p class="get-note">Reports can go out under your agency's name.</p>
           </div>
           <div class="get-panels">
-            <div class="get-panel" id="get-panel-sheet" data-for="get-tab-sheet">
-              <figure class="viz">
-                <div class="sheet" role="group" aria-label="Sample daily history for one post">
-                  <div class="sheet-bar"><span><strong>One Reel</strong> / Daily history</span><span>Refreshed 06:00</span></div>
-                  <table>
-                    <caption class="sr-only">Sample daily history with invented figures</caption>
-                    <thead><tr><th scope="col">Day</th><th scope="col">Views</th><th scope="col">Saves*</th></tr></thead>
-                    <tbody>
-                      <tr><td>Day 7</td><td>118,400</td><td>2,960</td></tr>
-                      <tr><td>Day 14</td><td>164,700</td><td>3,890</td></tr>
-                      <tr><td>Day 28</td><td>208,700</td><td>4,710</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <figcaption class="sample">Sample data. Figures are invented. *Saves where available.</figcaption>
-              </figure>
-            </div>
-            <div class="get-panel" id="get-panel-dashboard" data-for="get-tab-dashboard" hidden>
+            <div class="get-panel" id="get-panel-dashboard" data-for="get-tab-dashboard">
               <figure class="dash-fig viz">
           <div class="sheet dash" role="group" aria-label="Sample client dashboard with invented figures">
             <div class="sheet-bar">
@@ -284,6 +267,23 @@
           <figcaption class="sample">Sample data. Markets and figures are invented. *Saves where available.</figcaption>
         </figure>
               <p class="get-demo"><a class="demo-link" href="/demo/">See a live demo</a></p>
+            </div>
+            <div class="get-panel" id="get-panel-sheet" data-for="get-tab-sheet" hidden>
+              <figure class="viz">
+                <div class="sheet" role="group" aria-label="Sample daily history for one post">
+                  <div class="sheet-bar"><span><strong>One Reel</strong> / Daily history</span><span>Refreshed 06:00</span></div>
+                  <table>
+                    <caption class="sr-only">Sample daily history with invented figures</caption>
+                    <thead><tr><th scope="col">Day</th><th scope="col">Views</th><th scope="col">Saves*</th></tr></thead>
+                    <tbody>
+                      <tr><td>Day 7</td><td>118,400</td><td>2,960</td></tr>
+                      <tr><td>Day 14</td><td>164,700</td><td>3,890</td></tr>
+                      <tr><td>Day 28</td><td>208,700</td><td>4,710</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <figcaption class="sample">Sample data. Figures are invented. *Saves where available.</figcaption>
+              </figure>
             </div>
             <div class="get-panel" id="get-panel-flags" data-for="get-tab-flags" hidden>
               <figure class="viz">

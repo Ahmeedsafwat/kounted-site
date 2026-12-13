@@ -50,7 +50,7 @@
   }
 
   // "What you get": tabs on wide screens, an accordion below 1024px.
-  // Without this script the markup shows only the tracking sheet sample.
+  // Without this script the markup shows only the dashboard sample.
   var sel = document.querySelector("[data-selector]");
   if (sel) {
     var list = sel.querySelector(".get-list");

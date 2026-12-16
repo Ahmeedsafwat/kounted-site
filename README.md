@@ -33,6 +33,12 @@ python3 -m http.server 4173 --directory site
 
 Then open http://localhost:4173.
 
+## Visitor stats
+
+[GoatCounter](https://kounted.goatcounter.com) counts page views and clicks on `index.html` and `404.html`, without cookies. It is not on `/demo/`.
+
+A link is counted when it has `data-goatcounter-click`. Keep these names: `click-audit`, `click-shortlist`, `click-demo`, `click-login`, `click-linkedin`, `click-email`. Views on localhost are not counted. To leave your own visits out, open `https://kounted.co/#toggle-goatcounter` once in each browser you use.
+
 ## Redeploy
 
 Commit and push to `main`. The GitHub Actions workflow publishes `site/` to GitHub Pages in about a minute. You can watch it under the repo's Actions tab, or run it by hand from there with "Run workflow".

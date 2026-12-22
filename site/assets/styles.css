@@ -279,6 +279,17 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .demo-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; font-size: 0.9375rem; color: var(--ink); text-decoration-color: var(--flag); text-decoration-thickness: 1.5px; }
 .demo-link:hover { color: #000; }
 .hero .cta-note { flex-basis: 100%; max-width: none; }
+/* For people without an email app. Plain text until main.js shows the button. */
+.copy-mail { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3em; min-height: 2.75rem; font-size: 0.875rem; color: var(--ink-2); }
+.cta-row + .copy-mail { margin-top: 0.5rem; }
+.copy-btn { display: inline-grid; align-items: center; justify-items: start; min-height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; white-space: nowrap; cursor: pointer; }
+.copy-btn[hidden] { display: none; }
+/* Both labels share one cell, so the width never changes. */
+.copy-label, .copy-done { grid-area: 1 / 1; }
+.copy-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.copy-btn:hover .copy-label { text-decoration-thickness: 2px; }
+.copy-done, .copy-btn.is-copied .copy-label { opacity: 0; }
+.copy-btn.is-copied .copy-done { opacity: 1; }
 .get-demo { margin-top: 0.5rem; }
 
 /* Sheet: the product visual. A slice of a tracking sheet. */
@@ -568,6 +579,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .final .final-offer-h { color: var(--paper); font-family: var(--serif); font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.25rem; }
 .final-offers p { font-size: 1rem; }
 .final .final-mail { margin-top: 1.75rem; font-size: 0.9375rem; }
+.final .copy-mail { font-size: 0.875rem; }
+.final .copy-btn:focus-visible, .final .copy-addr:focus-visible { outline-color: var(--paper); }
 .btn--line { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1px #8b8f97; }
 .btn--line:hover { background: rgba(244, 241, 234, 0.08); box-shadow: inset 0 0 0 1px var(--paper); }
 .btn--line:focus-visible { outline-color: var(--paper); }

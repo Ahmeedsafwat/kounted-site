@@ -174,6 +174,39 @@
     }
   }
 
+  // "No email app?": copy the address. If copying is not allowed, show it as
+  // text again and select it, so it can be copied by hand.
+  [].slice.call(document.querySelectorAll(".copy-mail")).forEach(function (row) {
+    var btn = row.querySelector(".copy-btn");
+    var plain = row.querySelector(".copy-plain");
+    var addr = row.querySelector(".copy-addr");
+    var status = row.querySelector("[aria-live]");
+    var timer;
+    var copied = function () {
+      btn.classList.add("is-copied");
+      status.textContent = "Copied";
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        btn.classList.remove("is-copied");
+        status.textContent = "";
+      }, 2000);
+    };
+    var byHand = function () {
+      clearTimeout(timer);
+      btn.hidden = true;
+      plain.hidden = false;
+      addr.focus();
+      window.getSelection().selectAllChildren(addr);
+      status.textContent = "Could not copy. The address is selected.";
+    };
+    btn.addEventListener("click", function () {
+      if (!navigator.clipboard) { byHand(); return; }
+      navigator.clipboard.writeText(addr.textContent).then(copied, byHand);
+    });
+    plain.hidden = true;
+    btn.hidden = false;
+  });
+
   var y = document.getElementById("y");
   if (y) y.textContent = String(new Date().getFullYear());
 })();

@@ -137,6 +137,11 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .btn--paper:hover { background: #fff; }
 .btn--paper:focus-visible { outline-color: var(--paper); }
 .btn--sm { min-height: 2.25rem; padding: 0.45rem 0.8rem; font-size: 0.875rem; }
+/* The header button drops this word on phones, where the full name does not fit. */
+@media (max-width: 37.49em) {
+  .btn-mid { display: none; }
+  .nav .btn--sm { padding-inline: 0.65rem; white-space: nowrap; }
+}
 
 /* Header: translucent paper, content scrolls under it */
 .site-header {
@@ -597,6 +602,16 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .nf h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.03em; margin: 1.25rem 0 1.25rem; max-width: 14ch; }
 .nf .lede { margin-bottom: 2rem; }
 
+/* Privacy page. The sections reuse .about. */
+.doc-head { padding-top: clamp(3rem, 2.25rem + 3vw, 5rem); padding-bottom: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.doc-head h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -0.028em; margin: 1.25rem 0 1.25rem; }
+.about-body p + p, .about-body ul + p { margin-top: 0.75rem; }
+.about-body .about-link { margin-top: 0.6rem; }
+.about-body ul { margin: 0; padding-left: 1.1rem; }
+.about-body li + li { margin-top: 0.6rem; }
+.about-body strong { color: var(--ink); font-weight: 500; }
+.about-body mark { background: var(--flag-bg); color: var(--flag-text); padding: 0 0.15em; }
+
 /* ---------- 600px and up ---------- */
 @media (min-width: 37.5em) {
   .dash-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -604,7 +619,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .dash-kpis > div:nth-child(2n) { border-right: 1px solid var(--rule-soft); }
   .dash-kpis > div:last-child { border-right: 0; }
   .final-offers li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2rem; }
-  .final-offers .btn { min-width: 15.5rem; justify-content: space-between; }
+  .final-offers .btn { min-width: 16.25rem; justify-content: space-between; }
   .cta-note { max-width: 18rem; }
 }
 

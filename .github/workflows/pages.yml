@@ -32,19 +32,23 @@ jobs:
         run: |
           for f in assets/styles.css assets/main.js; do
             v=$(sha256sum "site/$f" | cut -c1-10)
-            sed -i -E "s#(href|src)=\"$f(\?v=[0-9a-f]+)?\"#\1=\"$f?v=$v\"#g" site/index.html site/404.html
+            sed -i -E "s#(href|src)=\"$f(\?v=[0-9a-f]+)?\"#\1=\"$f?v=$v\"#g" site/index.html site/404.html site/privacy.html
           done
-          grep -c -E '(styles\.css|main\.js)\?v=[0-9a-f]{10}' site/index.html site/404.html
+          grep -c -E '(styles\.css|main\.js)\?v=[0-9a-f]{10}' site/index.html site/404.html site/privacy.html
           test "$(grep -c -E 'styles\.css\?v=' site/404.html)" = 1
+          test "$(grep -c -E 'styles\.css\?v=' site/privacy.html)" = 1
           test "$(grep -c -E '(styles\.css|main\.js)\?v=' site/index.html)" = 2
-      # The date of the last commit that changed the home page. If git cannot
-      # give one, the sitemap keeps the date written in the file.
+      # Each page gets the date of the last commit that changed it. If git
+      # cannot give one, the sitemap keeps the date written in the file.
       - name: Date the sitemap
         run: |
-          d=$(git log -1 --format=%cs -- site/index.html || true)
-          if [[ "$d" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-            sed -i -E "s#<lastmod>[^<]*</lastmod>#<lastmod>$d</lastmod>#" site/sitemap.xml
-          fi
+          for page in index.html privacy.html; do
+            loc="https://kounted.co/${page#index.html}"
+            d=$(git log -1 --format=%cs -- "site/$page" || true)
+            if [[ "$d" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+              sed -i -E "\|<loc>$loc</loc>|,\|</url>| s#<lastmod>[^<]*</lastmod>#<lastmod>$d</lastmod>#" site/sitemap.xml
+            fi
+          done
           grep '<lastmod>' site/sitemap.xml
       - uses: actions/upload-pages-artifact@v5
         with:

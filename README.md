@@ -8,6 +8,7 @@ The marketing site for [kounted.co](https://kounted.co). Plain static HTML and C
 site/
   index.html        the whole page: all copy lives here
   404.html          not found page
+  privacy.html      what Kounted holds and why; update it when that changes
   assets/styles.css all styling, colors and type at the top in :root
   assets/main.js    menu, "What you get" tabs, chart draw-in, copy button
   assets/logo*.svg  logo lockup (dark and light) and mark
@@ -22,7 +23,7 @@ site/
 1. Open `site/index.html`. Each section starts with a comment such as `<!-- 04 How it starts -->`.
 2. Change the text between the tags. Keep sentences short.
 3. House rules: no em dashes, no prices anywhere, all figures and handles are invented and labeled as sample data, and every call to action is an email to
-   `hello@kounted.co` with the subject "Free audit request" or "Free shortlist request" and a ready-written body.
+   `hello@kounted.co` with the subject "Free report check request" or "Free shortlist request" and a ready-written body.
    The body is URL-encoded, with `%0D%0A` for each line break. If you change one, change every link of that kind, in `404.html` too.
    Links that show only the address have no subject or body.
 4. If you change the page title or description, update the matching `og:` and `twitter:` tags in the `<head>` too.
@@ -37,13 +38,13 @@ Then open http://localhost:4173.
 
 ## Visitor stats
 
-[GoatCounter](https://kounted.goatcounter.com) counts page views and clicks on `index.html` and `404.html`, without cookies. It is not on `/demo/`.
+[GoatCounter](https://kounted.goatcounter.com) counts page views and clicks on `index.html` and `404.html`, without cookies. It is not on `privacy.html` or `/demo/`.
 
 A link is counted when it has `data-goatcounter-click`. Keep these names: `click-audit`, `click-shortlist`, `click-demo`, `click-login`, `click-linkedin`, `click-email`, `click-copy-email`. Views on localhost are not counted. To leave your own visits out, open `https://kounted.co/#toggle-goatcounter` once in each browser you use.
 
 ## Redeploy
 
-Commit and push to `main`. The GitHub Actions workflow publishes `site/` to GitHub Pages in about a minute. You can watch it under the repo's Actions tab, or run it by hand from there with "Run workflow". Each deploy also sets the date in `sitemap.xml` to the last commit that changed `site/index.html`.
+Commit and push to `main`. The GitHub Actions workflow publishes `site/` to GitHub Pages in about a minute. You can watch it under the repo's Actions tab, or run it by hand from there with "Run workflow". Each deploy also sets each page's date in `sitemap.xml` to the last commit that changed that page.
 
 ```bash
 git add -A

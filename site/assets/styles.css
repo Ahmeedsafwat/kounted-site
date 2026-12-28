@@ -270,7 +270,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   line-height: 1;
   letter-spacing: -0.03em;
   margin: 1.25rem 0 1.5rem;
-  max-width: 14ch;
+  max-width: 17ch;
 }
 .hero h1 em { font-style: italic; font-weight: 400; }
 .hero h1 .h-line { display: block; }

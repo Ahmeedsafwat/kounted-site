@@ -14,6 +14,7 @@ site/
   assets/logo*.svg  logo lockup (dark and light) and mark
   assets/fonts/     Newsreader and JetBrains Mono, self-hosted
   assets/sample-page*.webp  pictures of the sample report check: whole page, and a close-up for small screens
+  assets/demo-overview*.webp  pictures of /demo/ in the hero: top of the page, and a close-up for phones; remake both, and og-image.png, when the demo opens on other figures
   sample-report-check.pdf   the sample page itself; if it changes, remake both pictures
   favicon.svg, favicon-32.png, apple-touch-icon.png, og-image.png
   robots.txt, sitemap.xml, CNAME

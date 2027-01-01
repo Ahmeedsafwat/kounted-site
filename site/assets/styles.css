@@ -277,13 +277,14 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .hero h1 em { font-style: italic; font-weight: 400; }
 .hero h1 .h-line { display: block; }
 .hero .lede { margin-bottom: 2rem; }
+.hero .hero-for { margin: -1.25rem 0 2rem; font-size: 0.9375rem; font-weight: 500; }
+.cta-row + .copy-mail { margin-top: 0.5rem; }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
 /* Secondary link to the sample dashboard at /demo/ */
 .demo-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; font-size: 0.9375rem; color: var(--ink); text-decoration-color: var(--flag); text-decoration-thickness: 1.5px; }
 .demo-link:hover { color: #000; }
 /* For people without an email app. Plain text until main.js shows the button. */
 .copy-mail { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3em; min-height: 2.75rem; font-size: 0.875rem; color: var(--ink-2); }
-.cta-row + .copy-mail { margin-top: 0.5rem; }
 .copy-btn { display: inline-grid; align-items: center; justify-items: start; min-height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; white-space: nowrap; cursor: pointer; }
 .copy-btn[hidden] { display: none; }
 /* Both labels share one cell, so the width never changes. */
@@ -292,15 +293,21 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .copy-btn:hover .copy-label { text-decoration-thickness: 2px; }
 .copy-done, .copy-btn.is-copied .copy-label { opacity: 0; }
 .copy-btn.is-copied .copy-done { opacity: 1; }
-.get-demo { margin-top: 0.5rem; }
 
 /* Phones: both hero buttons show without scrolling, one under the other. */
 @media (max-width: 37.49em) {
   .hero { padding-top: 1.75rem; }
   .hero h1 { font-size: clamp(2.125rem, 10.6vw, 3.25rem); margin: 0.9rem 0 1rem; }
-  .hero .lede { margin-bottom: 1.25rem; }
+  .hero .lede { margin-bottom: 1rem; }
+  .hero .hero-for { margin: -0.5rem 0 1rem; font-size: 0.875rem; }
   .hero .cta-row { gap: 0.75rem; }
   .hero .cta-row .btn { width: 100%; justify-content: space-between; }
+}
+
+/* The smallest phones (320px) */
+@media (max-width: 21.875em) {
+  .hero { padding-top: 1rem; }
+  .hero .lede { font-size: 1rem; line-height: 1.45; }
 }
 
 /* Sheet: the product visual. A slice of a tracking sheet. */
@@ -441,7 +448,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .ticks li:last-child { border-bottom: 0; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: 1.35rem; width: 0.45rem; height: 0.45rem; background: var(--flag); }
 .badge-line { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; color: var(--ink); }
-.badge { font-family: var(--mono); font-size: 0.75rem; color: var(--flag-text); border: 1px solid var(--flag); border-radius: 3px; padding: 0.15rem 0.5rem; }
 .get-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .get-list li { border-bottom: 1px solid var(--rule); }
 .get-list b { color: var(--ink); font-weight: 500; }
@@ -467,7 +473,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   color: var(--ink);
 }
 .get-tab:focus-visible { outline-offset: -2px; }
-.get-note { margin-top: 1.25rem; padding-left: 0.9rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.008em; }
 .get-panels { margin-top: 2rem; }
 .get.is-accordion .get-panels { margin-top: 0; }
 .get.is-accordion .get-panel { padding: 0.5rem 0 1.25rem; }
@@ -498,7 +503,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .memo p + p { margin-top: 0.6rem; }
 .memo mark { background: var(--flag-bg); color: inherit; padding: 0 0.15em; }
 .steps.steps--start li { grid-template-columns: 2.5rem 1fr; }
-.start-grid .fits { margin-top: 0; }
 /* How it starts: the steps, with a picture of the sample page beside them */
 .start-grid { display: grid; gap: 2.5rem; }
 .sample-page { margin: 0; }
@@ -512,8 +516,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .sourcing .ticks { border-top: 0; }
 .sourcing .ticks li:last-child { border-bottom: 1px solid var(--rule-soft); }
 .audit-cta { margin-top: 2rem; }
-.fits { margin-top: 2.5rem; padding-left: 1rem; border-left: 3px solid var(--flag); color: var(--ink-2); max-width: 42rem; }
-.fits strong { color: var(--ink); font-weight: 500; }
 
 /* Client dashboard sample mock */
 .dash-fig { margin: 0; }
@@ -541,6 +543,15 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .dash-markets .bars i { display: block; height: 0.375rem; width: var(--w); background: var(--ink); border-radius: 1px; }
 .dash-markets .bars i.prev { height: 0.25rem; margin-top: 0.15rem; background: var(--rule); }
 
+/* We count: a short section, text beside the rules */
+.sec--short { padding: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0; }
+.count-in { display: grid; gap: 1.5rem; }
+.count-copy h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 18ch; margin: 0.9rem 0; }
+.count-copy p:not(.sec-no) { color: var(--ink-2); max-width: 32rem; }
+.count-in .ticks li { padding-block: 0.6rem; }
+.count-in .ticks li::before { top: 1.15rem; }
+.count-in h3 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.75rem; }
+
 /* Steps */
 .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .steps li { display: grid; grid-template-columns: 3rem 1fr; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
@@ -553,6 +564,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .about { padding: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0; border-top: 1px solid var(--rule); }
 .about-in { display: grid; gap: 0.9rem; }
 .about h2 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; }
+.about-who { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.about-who img { width: 3.5rem; height: 3.5rem; border: 1px solid var(--rule); border-radius: 4px; }
 .about-body { color: var(--ink-2); max-width: 40rem; }
 .about-link { margin-top: 0.6rem; }
 .about-link a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); font-weight: 500; text-decoration-color: var(--flag); text-decoration-thickness: 1.5px; }
@@ -590,12 +603,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 
 /* Final CTA */
 .final { background: var(--ink); color: var(--paper); padding: clamp(4rem, 2.75rem + 5.5vw, 7rem) 0; }
-.final h2 { font-size: clamp(2.4rem, 6.5vw, 4.75rem); line-height: 1.02; letter-spacing: -0.028em; max-width: 15ch; margin: 1.25rem 0 1.5rem; }
+.final h2 { font-size: clamp(2.4rem, 6.5vw, 4.75rem); line-height: 1.02; letter-spacing: -0.028em; max-width: 15ch; margin: 0 0 1.5rem; }
 .final p { color: #c9c5bb; max-width: 32rem; font-size: 1.125rem; }
-.final .label { color: #c9c5bb; font-size: 0.75rem; }
-.final .mail { color: var(--paper); font-family: var(--mono); font-size: 0.875rem; }
 .final-cta { margin-top: 2.5rem; }
-.final .final-mail { margin-top: 1.75rem; font-size: 0.9375rem; }
 .final .copy-mail { font-size: 0.875rem; }
 .final .copy-btn:focus-visible, .final .copy-addr:focus-visible { outline-color: var(--paper); }
 .btn--line { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1px #8b8f97; }
@@ -637,8 +647,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .ledger li { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 2rem; }
   .ledger li::before { padding-top: 0.45rem; }
   .ledger--short li { grid-template-columns: 4rem minmax(0, 1fr); }
-  .start-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2.5rem 3rem; align-items: start; }
-  .start-grid .sample-page { grid-column: 2; grid-row: 1 / span 2; }
+  .start-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: start; }
 
   .site-footer .wrap { grid-template-columns: auto 1fr; align-items: start; column-gap: 4rem; }
 }
@@ -649,17 +658,20 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .sec-head .sec-no { grid-row: span 2; padding-top: 0.6rem; }
   /* Headline spans both columns so each sentence sits on one line.
      Copy runs down the left, the picture of the demo sits beside it. */
-  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; align-items: start; column-gap: 3.5rem; row-gap: 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; align-items: start; column-gap: 3.5rem; row-gap: 0; }
   .hero-copy { display: contents; }
   .hero-copy > * { grid-column: 1; }
   .hero-copy > .label, .hero h1 { grid-column: 1 / -1; }
   .hero h1 { max-width: none; font-size: clamp(3.5rem, 5.6vw, 4.5rem); }
-  .hero-fig { grid-column: 2; grid-row: 3 / span 3; padding-top: 0.35rem; }
+  .hero-fig { grid-column: 2; grid-row: 3 / span 4; padding-top: 0.35rem; }
   .ledger, .faq, .sourcing { margin-left: var(--indent); }
   /* Measurement: bullets beside the chart, both vertically centred so neither leaves a gap */
   .service--main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: center; }
   .service--main .card-chart { margin: 0; padding-top: 0; border-top: 0; }
   .about-in { grid-template-columns: calc(25% - 0.5rem) minmax(0, 1fr); column-gap: 2rem; align-items: baseline; }
+  .about-who { display: block; }
+  .about-who img { width: 6rem; height: 6rem; margin-top: 1rem; }
+  .count-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: start; }
   .get { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: start; }
   .get .dash-fig { margin-top: 0; }
   .get-panels { margin-top: 0; display: grid; }

@@ -136,6 +136,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .btn--paper { background: var(--paper); color: var(--ink); }
 .btn--paper:hover { background: #fff; }
 .btn--paper:focus-visible { outline-color: var(--paper); }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn--ghost:hover { background: var(--paper-2); }
 .btn--sm { min-height: 2.25rem; padding: 0.45rem 0.8rem; font-size: 0.875rem; }
 /* The header button drops this word on phones, where the full name does not fit. */
 @media (max-width: 37.49em) {
@@ -276,14 +278,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .hero h1 .h-line { display: block; }
 .hero .lede { margin-bottom: 2rem; }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
-.cta-note { font-size: 0.9375rem; color: var(--ink-2); max-width: 22rem; }
-.cta-alt { margin-top: 1.25rem; font-size: 0.9375rem; }
-.cta-alt a { color: var(--ink); text-decoration-color: var(--flag); text-decoration-thickness: 1.5px; }
-.cta-alt a:hover { color: #000; }
 /* Secondary link to the sample dashboard at /demo/ */
 .demo-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; font-size: 0.9375rem; color: var(--ink); text-decoration-color: var(--flag); text-decoration-thickness: 1.5px; }
 .demo-link:hover { color: #000; }
-.hero .cta-note { flex-basis: 100%; max-width: none; }
 /* For people without an email app. Plain text until main.js shows the button. */
 .copy-mail { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3em; min-height: 2.75rem; font-size: 0.875rem; color: var(--ink-2); }
 .cta-row + .copy-mail { margin-top: 0.5rem; }
@@ -296,6 +293,15 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .copy-done, .copy-btn.is-copied .copy-label { opacity: 0; }
 .copy-btn.is-copied .copy-done { opacity: 1; }
 .get-demo { margin-top: 0.5rem; }
+
+/* Phones: both hero buttons show without scrolling, one under the other. */
+@media (max-width: 37.49em) {
+  .hero { padding-top: 1.75rem; }
+  .hero h1 { font-size: clamp(2.125rem, 10.6vw, 3.25rem); margin: 0.9rem 0 1rem; }
+  .hero .lede { margin-bottom: 1.25rem; }
+  .hero .cta-row { gap: 0.75rem; }
+  .hero .cta-row .btn { width: 100%; justify-content: space-between; }
+}
 
 /* Sheet: the product visual. A slice of a tracking sheet. */
 .sheet {
@@ -424,17 +430,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .card > p.cadence { margin-bottom: 0; }
 
 /* Short page: hero sheet, services, deliverables, start steps */
-.sheet--mini { font-size: 0.8125rem; }
-.sheet--mini th, .sheet--mini td { padding: 0.75rem 0.9rem; }
-/* The smallest phones (320px): the table's own width would push the page wider than the screen. */
-@media (max-width: 21.875em) {
-  .sheet--mini .sheet-bar, .sheet--mini th, .sheet--mini td { padding-inline: 0.6rem; }
-}
 .ledger--short li h3 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.22; max-width: 30ch; }
 .services { display: grid; gap: 1.25rem; }
 .service h3 { margin-bottom: 1rem; }
-/* Sourcing and vetting: the smaller add-on card under Measurement */
-.service--also h3 { font-size: 1.25rem; }
 .card-chart { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .card-chart .panel-head { margin-bottom: 0.5rem; }
 .card-chart .sample { margin-top: 0.5rem; }
@@ -486,6 +484,12 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   line-height: 1.4;
   white-space: nowrap;
 }
+/* The smallest phones: the widest sample tables need the room. */
+@media (max-width: 23.4em) {
+  .viz .sheet th, .viz .sheet td { padding-inline: 0.5rem; }
+  .viz .sheet-tabs span { padding-inline: 0.6rem; }
+  .viz .chip { white-space: normal; border-radius: 0.7rem; }
+}
 .chip--ok { color: var(--pos); background: #e9f1ec; border-color: #bcd5c7; }
 .chip--flag { color: var(--flag-text); background: var(--flag-bg); border-color: #e7b8ac; }
 .memo-card { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 4px; padding: clamp(1.25rem, 3vw, 1.75rem); }
@@ -494,8 +498,19 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .memo p + p { margin-top: 0.6rem; }
 .memo mark { background: var(--flag-bg); color: inherit; padding: 0 0.15em; }
 .steps.steps--start li { grid-template-columns: 2.5rem 1fr; }
+.start-grid .fits { margin-top: 0; }
+/* How it starts: the steps, with a picture of the sample page beside them */
+.start-grid { display: grid; gap: 2.5rem; }
+.sample-page { margin: 0; }
+.sample-page a { display: block; color: var(--ink); text-decoration: none; }
+.sample-page img { width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 1px 0 rgba(23, 25, 30, 0.04), 0 18px 40px -24px rgba(23, 25, 30, 0.25); }
+.sample-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.25rem; font-weight: 500; font-size: 0.9375rem; text-decoration: underline; text-decoration-color: var(--flag); text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+.sample-page .sample { margin-top: 0; }
+.sample-note { margin-top: 0.75rem; color: var(--ink-2); }
+.sourcing { border-top: 1px solid var(--ink); }
+.sourcing .ticks { border-top: 0; }
+.sourcing .ticks li:last-child { border-bottom: 1px solid var(--rule-soft); }
 .audit-cta { margin-top: 2rem; }
-.audit-cta .cta-alt { margin-top: 0; }
 .fits { margin-top: 2.5rem; padding-left: 1rem; border-left: 3px solid var(--flag); color: var(--ink-2); max-width: 42rem; }
 .fits strong { color: var(--ink); font-weight: 500; }
 
@@ -578,15 +593,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
 .final p { color: #c9c5bb; max-width: 32rem; font-size: 1.125rem; }
 .final .label { color: #c9c5bb; font-size: 0.75rem; }
 .final .mail { color: var(--paper); font-family: var(--mono); font-size: 0.875rem; }
-.final-offers { list-style: none; margin: 2.5rem 0 0; padding: 0; border-top: 1px solid #4a4d55; max-width: 46rem; }
-.final-offers li {
-  display: grid;
-  gap: 1rem;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid #33363d;
-}
-.final .final-offer-h { color: var(--paper); font-family: var(--serif); font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.25rem; }
-.final-offers p { font-size: 1rem; }
+.final-cta { margin-top: 2.5rem; }
 .final .final-mail { margin-top: 1.75rem; font-size: 0.9375rem; }
 .final .copy-mail { font-size: 0.875rem; }
 .final .copy-btn:focus-visible, .final .copy-addr:focus-visible { outline-color: var(--paper); }
@@ -622,19 +629,15 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .dash-kpis > div { border-bottom: 0; }
   .dash-kpis > div:nth-child(2n) { border-right: 1px solid var(--rule-soft); }
   .dash-kpis > div:last-child { border-right: 0; }
-  .final-offers li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2rem; }
-  .final-offers .btn { min-width: 16.25rem; justify-content: space-between; }
-  .cta-note { max-width: 18rem; }
 }
 
 /* ---------- 768px and up ---------- */
 @media (min-width: 48em) {
   .ledger li { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 2rem; }
   .ledger li::before { padding-top: 0.45rem; }
-  .service--also { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 2rem; align-items: start; }
-  .service--also h3 { margin-bottom: 0; }
   .ledger--short li { grid-template-columns: 4rem minmax(0, 1fr); }
-  .steps--start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
+  .start-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2.5rem 3rem; align-items: start; }
+  .start-grid .sample-page { grid-column: 2; grid-row: 1 / span 2; }
 
   .site-footer .wrap { grid-template-columns: auto 1fr; align-items: start; column-gap: 4rem; }
 }
@@ -645,13 +648,13 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   .sec-head .sec-no { grid-row: span 2; padding-top: 0.6rem; }
   /* Headline spans both columns so each sentence sits on one line.
      Copy runs down the left, the sample sheet sits beside it. */
-  .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; column-gap: 3.5rem; row-gap: 0; }
+  .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: repeat(4, auto) 1fr; align-items: start; column-gap: 3.5rem; row-gap: 0; }
   .hero-copy { display: contents; }
   .hero-copy > * { grid-column: 1; }
   .hero-copy > .label, .hero h1 { grid-column: 1 / -1; }
   .hero h1 { max-width: none; font-size: clamp(3.5rem, 5.6vw, 4.5rem); }
-  .hero-fig { grid-column: 2; grid-row: 3 / span 5; padding-top: 0.35rem; }
-  .ledger, .faq, .audit-cta { margin-left: var(--indent); }
+  .hero-fig { grid-column: 2; grid-row: 3 / span 3; padding-top: 0.35rem; }
+  .ledger, .faq, .sourcing { margin-left: var(--indent); }
   /* Measurement: bullets beside the chart, both vertically centred so neither leaves a gap */
   .service--main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: center; }
   .service--main .card-chart { margin: 0; padding-top: 0; border-top: 0; }
@@ -662,9 +665,10 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18e
   /* All panels share one cell, so the tallest sets the height and switching never moves the page. */
   .get.is-tabs .get-panel { grid-area: 1 / 1; }
   .get.is-tabs .get-panel:not(.is-active) { visibility: hidden; }
-  #start .audit-cta { margin-left: 0; }
-  .hero-fig .sheet--mini { max-width: 26rem; margin-left: auto; }
-  .hero-fig .sample { max-width: 26rem; margin-left: auto; }
+  .start-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .dash--mini .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash--mini .dash-kpis > div:nth-child(2n) { border-right: 0; }
+  .dash--mini .dash-kpis > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
   .final-inner { margin-left: var(--indent); }
 }
 
